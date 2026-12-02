@@ -1,0 +1,409 @@
+<section class="workbench" aria-label="Product workbench">
+  <div
+    class="bench-controls"
+    hidden
+    role="group"
+    aria-label="Explore how I work"
+  >
+    <button
+      type="button"
+      data-stage="define"
+      aria-pressed="true"
+      aria-controls="bench-define"
+    >
+      <span>01</span> Define
+    </button>
+    <button
+      type="button"
+      data-stage="build"
+      aria-pressed="false"
+      aria-controls="bench-build"
+    >
+      <span>02</span> Build
+    </button>
+    <button
+      type="button"
+      data-stage="ship"
+      aria-pressed="false"
+      aria-controls="bench-ship"
+    >
+      <span>03</span> Ship
+    </button>
+  </div>
+  <div class="paper-stack">
+    <div class="sheet sheet-back" aria-hidden="true"></div>
+    <div class="sheet sheet-middle" aria-hidden="true"></div>
+    <div class="bench-panels" aria-live="polite" aria-atomic="true">
+      <article id="bench-define" class="bench-card brief">
+        <div class="document-meta">
+          <span>PRODUCT BRIEF</span>
+          <span>01 / DEFINE</span>
+        </div>
+        <span class="document-project">TELKOM LOGISTIC SYSTEM</span>
+        <h3>
+          Make complexity
+          <br />
+          <em>deliverable.</em>
+        </h3>
+        <div class="brief-line">
+          <span>CONTEXT</span>
+          <p>Nationwide logistics operations</p>
+        </div>
+        <div class="brief-line">
+          <span>OWNERSHIP</span>
+          <p>Technical roadmap & fulfillment systems</p>
+        </div>
+        <div class="document-proof">
+          <strong>IDR 48B+</strong>
+          <span>annual GMV processed by the platform</span>
+        </div>
+        <div class="document-footer">
+          <span>STRATEGY → SYSTEMS</span>
+          <span>AG / 01</span>
+        </div>
+      </article>
+      <article id="bench-build" class="bench-card blueprint" hidden>
+        <div class="document-meta">
+          <span>SYSTEM BLUEPRINT</span>
+          <span>02 / BUILD</span>
+        </div>
+        <span class="document-project">VINZA.AI · CODEKARSA</span>
+        <h3>
+          Under the hood.
+          <br />
+          <em>By design.</em>
+        </h3>
+        <div class="system-spec">
+          <div>
+            <span>01</span> Parallel fan-out
+          </div>
+          <div>
+            <span>02</span> Prompt caching
+          </div>
+          <div>
+            <span>03</span> Multi-model routing
+          </div>
+        </div>
+        <div class="document-proof">
+          <strong>18–25</strong>
+          <span>Claude API calls orchestrated per report</span>
+        </div>
+        <div class="document-footer">
+          <span>ARCHITECTURE → IMPLEMENTATION</span>
+          <span>AG / 02</span>
+        </div>
+      </article>
+      <article id="bench-ship" class="bench-card release" hidden>
+        <div class="document-meta">
+          <span>DELIVERY RECORD</span>
+          <span>03 / SHIP</span>
+        </div>
+        <span class="document-project">EVER GAUZY · EVER TECHNOLOGIES</span>
+        <h3>
+          Built to work.
+          <br />
+          <em>Beyond the demo.</em>
+        </h3>
+        <div class="release-list">
+          <p>
+            <span aria-hidden="true">✓</span> Four open-source platforms
+          </p>
+          <p>
+            <span aria-hidden="true">✓</span> ERP, CRM & HRM ecosystem
+          </p>
+          <p>
+            <span aria-hidden="true">✓</span> Full-stack development leadership
+          </p>
+        </div>
+        <div class="document-proof">
+          <strong>10K+</strong>
+          <span>global users served by the ecosystem</span>
+        </div>
+        <div class="document-footer">
+          <span>IMPLEMENTATION → IMPACT</span>
+          <span>AG / 03</span>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="bench-caption">
+    <span>THE PRODUCT WORKBENCH</span>
+    <a href="/work/">The experience behind it ↗</a>
+  </div>
+</section>
+<script>
+  const bench = document.querySelector<HTMLElement>(".workbench");
+  if (bench) {
+    const controls = bench.querySelector<HTMLElement>(".bench-controls")!;
+    controls.hidden = false;
+    controls.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        controls
+          .querySelectorAll("button")
+          .forEach((other) =>
+            other.setAttribute("aria-pressed", String(other === button)),
+          );
+        bench.querySelectorAll<HTMLElement>(".bench-card").forEach((card) => {
+          card.hidden = card.id !== button.getAttribute("aria-controls");
+        });
+      });
+    });
+  }
+</script>
+<style>
+  .workbench {
+    width: 100%;
+    max-width: 600px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    position: relative;
+    padding: 0 22px;
+  }
+  .bench-controls {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 0 30px;
+    position: relative;
+    z-index: 2;
+  }
+  button {
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    padding: 12px 16px;
+    min-height: 44px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  button span {
+    font: 9px monospace;
+    margin-right: 6px;
+    opacity: 0.65;
+  }
+  button:hover {
+    background: #e9e7dd;
+    color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .paper-stack {
+    position: relative;
+    margin: 0 10px;
+  }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 3px 8px #292d2810;
+    border: 1px solid #292d2815;
+  }
+  .sheet-back {
+    background: #bbc5ba;
+    transform: rotate(5deg) translate(7px, 1px);
+  }
+  .sheet-middle {
+    background: #e4d9bf;
+    transform: rotate(-4deg) translate(-6px, 2px);
+  }
+  .bench-card {
+    position: relative;
+    min-height: 430px;
+    background: #faf8f0;
+    padding: 30px 34px 24px;
+    box-shadow: 0 12px 28px #292d281a;
+    transform: rotate(-1deg);
+    animation: arrive 0.3s ease-out;
+  }
+  .document-meta,
+  .document-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font: 8px/1.5 monospace;
+    letter-spacing: 1px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 12px;
+  }
+  .document-project {
+    display: block;
+    font: 9px/1.6 monospace;
+    letter-spacing: 0.8px;
+    margin-top: 20px;
+    opacity: 0.75;
+  }
+  h3 {
+    font: 400 52px/1 var(--serif);
+    letter-spacing: -1px;
+    margin: 10px 0 21px;
+  }
+  h3 em {
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .brief-line {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 8px;
+    margin: 9px 0;
+    align-items: baseline;
+  }
+  .brief-line > span {
+    font: 8px monospace;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .brief-line p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .document-proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid #292d2833;
+    margin-top: 20px;
+    padding: 15px 0;
+  }
+  .document-proof strong {
+    font: 400 40px/1 var(--serif);
+    white-space: nowrap;
+  }
+  .document-proof > span {
+    font-size: 10px;
+    line-height: 1.5;
+    max-width: 140px;
+  }
+  .document-footer {
+    border-bottom: 0;
+    border-top: 1px solid currentColor;
+    padding: 10px 0 0;
+    font-size: 7px;
+    letter-spacing: 0.6px;
+    opacity: 0.7;
+  }
+  .blueprint {
+    background-color: #344b45;
+    background-image:
+      linear-gradient(#ffffff06 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #f5f1e4;
+    transform: rotate(1deg);
+  }
+  .blueprint h3 em,
+  .release h3 em {
+    color: inherit;
+    opacity: 0.8;
+  }
+  .blueprint .document-proof,
+  .release .document-proof {
+    border-color: #ffffff44;
+  }
+  .system-spec {
+    display: grid;
+    gap: 7px;
+    font: 12px monospace;
+  }
+  .system-spec span {
+    border: 1px solid #ffffff55;
+    padding: 3px 6px;
+    margin-right: 12px;
+    font-size: 8px;
+  }
+  .release {
+    background: #bc4e30;
+    color: #fff4e2;
+    transform: rotate(-2deg);
+  }
+  .release-list p {
+    font-size: 13px;
+    margin: 7px 0;
+  }
+  .release-list span {
+    margin-right: 10px;
+    opacity: 0.7;
+  }
+  .bench-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-top: 28px;
+    font: 8px/1.5 monospace;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+  .bench-caption a {
+    font: 10px var(--sans);
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.3;
+      translate: 0 9px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @media (max-width: 800px) {
+    .workbench {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 600px) {
+    .workbench {
+      padding: 0 7px;
+    }
+    .bench-controls {
+      margin-bottom: 22px;
+    }
+    button {
+      padding: 10px 12px;
+    }
+    .bench-card {
+      padding: 22px 20px 17px;
+      min-height: 390px;
+    }
+    h3 {
+      font-size: 37px;
+    }
+    .document-meta {
+      font-size: 7px;
+    }
+    .document-proof {
+      gap: 12px;
+    }
+    .document-proof strong {
+      font-size: 30px;
+    }
+    .bench-caption {
+      font-size: 7px;
+    }
+    .bench-caption a {
+      font-size: 9px;
+    }
+    .brief-line {
+      grid-template-columns: 70px 1fr;
+    }
+    .brief-line p,
+    .release-list p {
+      font-size: 11px;
+    }
+    .system-spec {
+      font-size: 10px;
+    }
+  }
+</style>

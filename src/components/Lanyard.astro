@@ -1,0 +1,169 @@
+<div class="lanyard" data-lanyard>
+  <div class="lanyard-stage" aria-label="Interactive portrait badge">
+    <div class="badge-fallback">
+      <span class="fallback-strap" aria-hidden="true"></span>
+      <div class="fallback-card">
+        <span class="eyebrow">PRODUCT + ENGINEERING</span>
+        <strong>
+          Arief
+          <br />
+          <em>Gusti.</em>
+        </strong>
+        <img
+          src="/images/arief-gusti.webp"
+          alt="Arief Gusti"
+          width="640"
+          height="640"
+          fetchpriority="high"
+        />
+        <p>
+          Technical Product Manager
+          <br />& AI Engineer
+        </p>
+        <span class="eyebrow">FROM ROADMAP TO RUNTIME</span>
+      </div>
+    </div>
+  </div>
+  <div class="lanyard-controls" hidden>
+    <span class="drag-hint">
+      Drag to explore <span aria-hidden="true">↔</span>
+    </span>
+    <button type="button" data-flip aria-pressed="false">
+      Turn the card ↻
+    </button>
+    <button type="button" data-reset aria-label="Reset badge position">
+      Reset
+    </button>
+  </div>
+  <p id="badge-instructions" class="visually-hidden">
+    Drag the badge and release to let it swing. Focus the badge and use arrow
+    keys to move it, Enter to turn it, or Escape to reset. The reverse describes
+    product strategy, system design, and AI engineering.
+  </p>
+  <span class="visually-hidden" aria-live="polite" data-badge-status></span>
+</div>
+<script>
+  import { mountLanyard } from "../scripts/lanyard";
+  const root = document.querySelector<HTMLElement>("[data-lanyard]");
+  if (root) mountLanyard(root);
+</script>
+<style>
+  .lanyard {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .lanyard-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .lanyard-stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .lanyard-stage :global(.badge-input) {
+    position: absolute;
+    cursor: grab;
+    touch-action: none;
+  }
+  .lanyard-stage :global(.badge-input:focus-visible) {
+    outline: 1px dashed var(--accent);
+    outline-offset: 8px;
+  }
+  .lanyard-stage :global(.badge-input.dragging) {
+    cursor: grabbing;
+  }
+  .lanyard-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+    pointer-events: auto;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  button {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 10px;
+  }
+  button:hover {
+    color: var(--accent);
+  }
+  .drag-hint span {
+    margin-left: 5px;
+  }
+  .badge-fallback {
+    position: absolute;
+    left: 50%;
+    top: 135px;
+    transform: translateX(-50%) rotate(-6deg);
+    width: 240px;
+  }
+  .fallback-strap {
+    position: absolute;
+    width: 24px;
+    height: 260px;
+    background: #26362f;
+    left: calc(50% - 12px);
+    bottom: 100%;
+  }
+  .fallback-card {
+    position: relative;
+    background: #faf9f3;
+    border: 6px solid #e4e5de;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 10px 18px 24px #292d2820;
+  }
+  .fallback-card strong {
+    display: block;
+    font: 48px/0.9 var(--serif);
+    margin: 15px 0;
+  }
+  .fallback-card em {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .fallback-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: center 28%;
+    margin: 15px 0 0;
+  }
+  .fallback-card p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .fallback-card .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 650px) {
+    .lanyard-controls {
+      bottom: 16px;
+      gap: 13px;
+    }
+    .drag-hint {
+      font-size: 9px;
+    }
+    .badge-fallback {
+      width: 200px;
+      top: 170px;
+    }
+  }
+</style>

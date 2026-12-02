@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+const { posts } = Astro.props;
+---
+
+<div class="post-list">
+  {posts.map((post, index) => (
+    <a
+      class="post-row"
+      href={`/blog/${post.id}/`}
+      data-category={post.data.category}
+    >
+      <span class="post-number">0{index + 1}</span>
+      <div>
+        <span class="eyebrow">
+          {post.data.category} {post.data.sample && " / SAMPLE"}
+        </span>
+        <h3>{post.data.title}</h3>
+        <p>{post.data.description}</p>
+      </div>
+      <span class="reading-time">{post.data.readingTime}</span>
+      <span class="row-arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  ))}
+</div>

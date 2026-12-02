@@ -1,0 +1,252 @@
+---
+import Layout from "../layouts/Layout.astro";
+const experience = [
+  {
+    company: "Codekarsa",
+    role: "Lead Product Engineer",
+    dates: "September 2023 — Present",
+    location: "Yogyakarta, Indonesia · Remote",
+    points: [
+      "Built Vinza.ai, an AI report generation platform orchestrating 18–25 Claude API calls per report with parallel fan-out, prompt caching, and multi-model routing.",
+      "Led QuantAI, an AI readiness diagnostic SaaS with five-dimension scoring, archetype routing, and tiered subscriptions.",
+      "Delivered AI call transcription and summarization, Shopify-to-CRM synchronization with OAuth 2.0, and payment reconciliation integrations for European clients.",
+      "Automated client delivery pipelines with n8n and Make.com, reducing manual operations overhead by approximately 40%.",
+    ],
+  },
+  {
+    company: "Ever Technologies",
+    role: "Product Engineer",
+    dates: "November 2024 — February 2026",
+    location: "Sofia, Bulgaria · Remote",
+    points: [
+      "Led full-stack development across four open-source platforms in the Ever Gauzy ERP, CRM, and HRM ecosystem, serving 10K+ global users.",
+      "Architected microservices with Node.js, TypeScript, and PostgreSQL, improving modularity and enabling independent service scaling.",
+      "Built Ever Works, a SaaS directory with end-to-end payment and subscription infrastructure using Stripe, LemonSqueezy, and Zustand.",
+    ],
+  },
+  {
+    company: "Ever Technologies",
+    role: "Product Manager",
+    dates: "June 2024 — November 2024",
+    location: "Sofia, Bulgaria · Remote",
+    points: [
+      "Owned product planning and delivery for the Ever Gauzy open-source suite, aligning a distributed engineering team on roadmap priorities and release scope.",
+      "Transitioned into the Product Engineer role after six months to lead implementation directly.",
+    ],
+  },
+  {
+    company: "Telkom Indonesia",
+    role: "Lead Product Manager",
+    dates: "August 2021 — July 2023",
+    location: "Jakarta, Indonesia",
+    points: [
+      "Led the technical roadmap for Telkom Logistic System, processing IDR 48B+ in annual GMV, and owned fulfillment systems for nationwide logistics operations.",
+      "Managed a nationwide rural connectivity rollout across engineering, operations, and government stakeholders.",
+      "Drove architecture and performance optimization initiatives that improved platform stability during peak logistics periods.",
+    ],
+  },
+  {
+    company: "Rata.id",
+    role: "Senior Product Manager → Product Consultant (Part-time)",
+    dates: "March 2021 — November 2021",
+    location: "Jakarta, Indonesia",
+    points: [
+      "Managed internal product development as Senior Product Manager and continued part-time in an advisory product consulting capacity through November 2021.",
+    ],
+  },
+  {
+    company: "Nimbly Technologies",
+    role: "Product Manager",
+    dates: "December 2019 — February 2021",
+    location: "Jakarta, Indonesia",
+    points: [],
+  },
+  {
+    company: "Kapital Boost",
+    role: "Engineering and Product Manager",
+    dates: "July 2017 — March 2019",
+    location: "Jakarta, Indonesia",
+    points: [],
+  },
+  {
+    company: "Walden Global Services",
+    role: "Project Manager",
+    dates: "June 2016 — June 2017",
+    location: "Bandung, Indonesia",
+    points: [],
+  },
+  {
+    company: "Telkom Indonesia",
+    role: "Software Developer",
+    dates: "November 2014 — May 2016",
+    location: "Bandung, Indonesia",
+    points: [],
+  },
+];
+---
+
+<Layout
+  title="Work history — Arief Gusti"
+  description="Arief Gusti's experience across technical product management, AI engineering, fintech, logistics, and SaaS."
+>
+  <section id="top" class="page-header wrap">
+    <span class="eyebrow">WORK HISTORY / 2014 — PRESENT</span>
+    <h1>
+      Strategy meets
+      <br />
+      <em>implementation.</em>
+    </h1>
+    <p>
+      10+ years across product and engineering.
+      <br />
+      Fintech, logistics, and B2B/B2C SaaS.
+    </p>
+  </section>
+  <section class="wrap work-layout">
+    <aside>
+      <span class="eyebrow">THE PROFESSIONAL JOURNEY</span>
+      <p>
+        From the first line
+        <br />
+        to the bigger picture.
+      </p>
+      <span class="small-star" aria-hidden="true">
+        ✳
+      </span>
+      <a class="text-link project-jump" href="#independent">
+        Independent engineering ↓
+      </a>
+    </aside>
+    <div>
+      <p class="history-note">
+        Roles and dates follow my résumé, including concurrent engagements.
+      </p>
+      <div class="timeline">
+        {experience.map((job, index) => (
+          <article class="timeline-entry">
+            <span class="eyebrow">{job.dates}</span>
+            <h2>{job.company}</h2>
+            <h3>{job.role}</h3>
+            <span class="role-location">{job.location}</span>
+            {job.points.length > 0 && (
+              <ul>
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            {index === 0 && <span class="outline-tag">Current chapter</span>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="independent" class="independent wrap">
+    <span class="eyebrow">INDEPENDENT ENGINEERING</span>
+    <div>
+      <h2>gusti-harness</h2>
+      <p class="project-subtitle">Production multi-agent refactoring harness</p>
+      <p>
+        A Planner/Executor/Verifier state machine built with LangGraph, Python,
+        and the Anthropic API. Includes crash/resume checkpointing, sandboxed
+        container verification, git-mirrored state consistency, multi-model
+        routing, token ceilings, and OpenTelemetry tracing in Phoenix.
+      </p>
+      <a class="text-link" href="https://github.com/ariefgp/gusti-harness">
+        Explore the source ↗
+      </a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .page-header h1 {
+    font-size: clamp(58px, 8.5vw, 125px);
+  }
+  .history-note {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 0 0 35px;
+  }
+  .timeline-entry h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  .role-location {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .timeline-entry ul {
+    padding-left: 17px;
+    margin: 20px 0;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .timeline-entry li {
+    padding-left: 5px;
+    margin-bottom: 9px;
+  }
+  .timeline-entry {
+    padding-bottom: 48px;
+  }
+  .project-jump {
+    display: flex;
+    width: fit-content;
+    margin-top: 30px;
+    font-size: 11px;
+  }
+  .independent {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 55px;
+    padding: 50px 0 80px;
+    border-top: 1px solid var(--line);
+  }
+  .independent h2 {
+    font: 42px var(--serif);
+    margin: 0 0 10px;
+  }
+  .independent p {
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 13px;
+  }
+  .independent .project-subtitle {
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .independent .text-link {
+    margin-top: 15px;
+  }
+  @media (max-width: 600px) {
+    .page-header h1 {
+      font-size: clamp(43px, 11.5vw, 69px);
+      letter-spacing: -1.5px;
+    }
+    .work-layout aside {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .project-jump {
+      margin-top: 0;
+    }
+    .independent {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    .timeline-entry h3 {
+      font-size: 13px;
+    }
+    .timeline-entry ul {
+      font-size: 12px;
+    }
+    .timeline-entry .eyebrow {
+      letter-spacing: 1px;
+    }
+  }
+</style>

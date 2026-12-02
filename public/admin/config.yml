@@ -1,0 +1,76 @@
+# Blog editor at /admin/. Sign-in uses GitHub through the Cloudflare Pages
+# Functions in functions/api/. Publishing commits a Markdown file to `branch`,
+# and Cloudflare rebuilds the site from that commit.
+backend:
+  name: github
+  repo: ariefgp/ariefgusti
+  branch: main
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Blog: publish “{{slug}}”"
+    update: "Blog: update “{{slug}}”"
+    delete: "Blog: delete “{{slug}}”"
+    uploadMedia: "Blog: upload {{path}}"
+    deleteMedia: "Blog: delete {{path}}"
+
+# On localhost, run `npx decap-server` to save files directly to this checkout.
+local_backend: true
+
+site_url: /
+display_url: /
+logo_url: /favicon.svg
+media_folder: public/images/blog
+public_folder: /images/blog
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Articles
+    label_singular: Article
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "blog/{{slug}}/"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Description,
+          name: description,
+          widget: text,
+          hint: "One or two sentences shown on the blog list and in search results.",
+        }
+      - {
+          label: Publish date,
+          name: date,
+          widget: datetime,
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          default: "{{now}}",
+        }
+      - {
+          label: Category,
+          name: category,
+          widget: string,
+          hint: "For example: Product, AI Engineering, Reflections.",
+        }
+      - {
+          label: Reading time,
+          name: readingTime,
+          widget: string,
+          default: "3 min read",
+        }
+      - {
+          label: Sample article,
+          name: sample,
+          widget: boolean,
+          default: false,
+          hint: "Sample articles show a design-preview notice. Leave off for your own writing.",
+        }
+      - { label: Body, name: body, widget: markdown }

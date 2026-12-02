@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+export async function getStaticPaths() {
+  return (await getCollection("blog")).map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} — Arief Gusti`}
+  description={post.data.description}
+>
+  <article id="top" class="article wrap">
+    <a href="/blog/" class="text-link">
+      ← Back to the notebook
+    </a>
+    <header>
+      <span class="eyebrow">
+        {post.data.category} · {post.data.readingTime}
+      </span>
+      <h1>{post.data.title}</h1>
+      <p class="article-deck">{post.data.description}</p>
+      {post.data.sample && (
+        <p class="sample-notice">
+          Sample article · Written as a design preview, not a statement of
+          Arief's personal experience.
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="text-link article-back" href="/blog/">
+      Keep exploring the notebook ↗
+    </a>
+  </article>
+</Layout>

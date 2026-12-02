@@ -1,0 +1,310 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Lanyard from "../components/Lanyard.astro";
+import PostList from "../components/PostList.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Layout>
+  <section id="top" class="credential-hero" aria-labelledby="hero-name">
+    <div class="hero-copy wrap">
+      <div>
+        <span class="eyebrow">PRODUCT THINKING. ENGINEERING DEPTH.</span>
+        <p>
+          From roadmap
+          <br />
+          to <em>runtime.</em>
+        </p>
+        <a class="text-link" href="/work/">
+          Explore my experience ↗
+        </a>
+      </div>
+      <div class="hero-role">
+        <span class="eyebrow">TECHNICAL PRODUCT MANAGER</span>
+        <p>& AI Engineer</p>
+        <span>
+          10+ years turning complex problems
+          <br />
+          into working products.
+        </span>
+      </div>
+    </div>
+    <h1 id="hero-name">
+      Arief Gusti<span>.</span>
+    </h1>
+    <Lanyard />
+    <div class="hero-bottomline wrap">
+      <span>STRATEGY → SYSTEMS → SOFTWARE</span>
+      <span>BASED IN INDONESIA / WORKING GLOBALLY</span>
+    </div>
+  </section>
+  <section class="intro-section wrap">
+    <div class="section-label">
+      <span class="status-dot"></span> THE WORK BEHIND THE TITLE
+    </div>
+    <div>
+      <h2>
+        I own the roadmap.
+        <br />
+        <span>And get into the code.</span>
+      </h2>
+      <p>
+        From software development at Telkom to product leadership and hands-on
+        AI engineering, my work spans fintech, logistics, and B2B/B2C SaaS. At
+        Ever Technologies, I moved from Product Manager to Product Engineer to
+        lead implementation directly.
+      </p>
+      <a class="text-link" href="/work/">
+        The full journey ↗
+      </a>
+    </div>
+  </section>
+  <section class="selected-work wrap">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">SELECTED EXPERIENCE</span>
+        <h2>Built for the real world.</h2>
+      </div>
+      <a class="text-link" href="/work/">
+        Work history ↗
+      </a>
+    </div>
+    <div class="project-grid">
+      <a href="/work/" class="project">
+        <span class="eyebrow">01 / CODEKARSA</span>
+        <h3>Vinza.ai</h3>
+        <p>
+          AI report generation with parallel orchestration, prompt caching, and
+          multi-model routing.
+        </p>
+        <strong>
+          18–25 <span>Claude calls per report</span>
+        </strong>
+      </a>
+      <a href="/work/" class="project">
+        <span class="eyebrow">02 / EVER TECHNOLOGIES</span>
+        <h3>Ever Gauzy</h3>
+        <p>
+          Full-stack development across four open-source platforms for ERP, CRM,
+          and HRM.
+        </p>
+        <strong>
+          10K+ <span>global ecosystem users</span>
+        </strong>
+      </a>
+      <a href="/work/" class="project">
+        <span class="eyebrow">03 / TELKOM INDONESIA</span>
+        <h3>Telkom Logistic System</h3>
+        <p>
+          Technical roadmap and fulfillment systems for nationwide logistics
+          operations.
+        </p>
+        <strong>
+          IDR 48B+ <span>annual platform GMV</span>
+        </strong>
+      </a>
+    </div>
+  </section>
+  <section class="notes-section wrap">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">IDEAS & OBSERVATIONS</span>
+        <h2>Writing & reflections</h2>
+      </div>
+      <a class="text-link" href="/blog/">
+        All writing ↗
+      </a>
+    </div>
+    <PostList posts={posts.slice(0, 3)} />
+    <p class="sample-note">
+      These sample articles are design previews, not published personal writing.
+    </p>
+  </section>
+</Layout>
+<style>
+  .credential-hero {
+    position: relative;
+    height: 740px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 65px;
+    pointer-events: none;
+  }
+  .hero-copy > div {
+    max-width: 300px;
+  }
+  .hero-copy a {
+    pointer-events: auto;
+  }
+  .hero-copy .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+  .hero-copy p {
+    font: 38px/1.1 var(--serif);
+    margin: 15px 0 21px;
+  }
+  .hero-copy em {
+    color: var(--accent);
+  }
+  .hero-role {
+    text-align: right;
+  }
+  .hero-role p {
+    font-size: 30px;
+  }
+  .hero-role > span:last-child {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  h1 {
+    position: absolute;
+    inset: auto 0 65px;
+    text-align: center;
+    font: 400 clamp(100px, 19.5vw, 295px)/1 var(--serif);
+    letter-spacing: -0.065em;
+    white-space: nowrap;
+    margin: 0;
+    color: #29372f;
+  }
+  h1 span {
+    color: var(--accent);
+  }
+  .hero-bottomline {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font: 8px monospace;
+    letter-spacing: 1px;
+    color: var(--muted);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .selected-work {
+    padding: 10px 0 85px;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+  .project {
+    border-top: 1px solid var(--line);
+    padding: 25px 0;
+  }
+  .project .eyebrow {
+    color: var(--accent);
+    font-size: 8px;
+  }
+  .project h3 {
+    font: 32px var(--serif);
+    margin: 18px 0;
+  }
+  .project p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 320px;
+    min-height: 75px;
+  }
+  .project strong {
+    display: block;
+    font: 30px var(--serif);
+    margin-top: 25px;
+  }
+  .project strong span {
+    display: block;
+    font: 10px var(--sans);
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .project:hover h3 {
+    color: var(--accent);
+  }
+  @media (min-width: 1600px) {
+    .credential-hero {
+      height: 800px;
+    }
+  }
+  @media (max-width: 1000px) {
+    .hero-copy > div {
+      max-width: 210px;
+    }
+    .hero-copy p {
+      font-size: 30px;
+    }
+    .hero-role > span:last-child {
+      font-size: 10px;
+    }
+    .hero-copy .eyebrow {
+      font-size: 7px;
+    }
+  }
+  @media (max-width: 650px) {
+    .credential-hero {
+      height: 720px;
+    }
+    .hero-copy {
+      padding-top: 28px;
+    }
+    .hero-copy > div {
+      max-width: 170px;
+    }
+    .hero-copy p {
+      font-size: 27px;
+      margin: 12px 0;
+    }
+    .hero-copy .eyebrow {
+      font-size: 6px;
+      letter-spacing: 0.8px;
+      display: block;
+      max-width: 140px;
+    }
+    .hero-copy .text-link {
+      font-size: 10px;
+    }
+    .hero-role {
+      max-width: 125px !important;
+    }
+    .hero-role p {
+      font-size: 23px;
+    }
+    .hero-role > span:last-child {
+      display: none;
+    }
+    h1 {
+      font-size: 22vw;
+      bottom: 78px;
+    }
+    .hero-bottomline {
+      bottom: 60px;
+      font-size: 6px;
+    }
+    .hero-bottomline span:last-child {
+      display: none;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .project p {
+      min-height: 0;
+    }
+    .selected-work {
+      padding-bottom: 40px;
+    }
+  }
+</style>

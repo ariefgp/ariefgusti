@@ -1,0 +1,67 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PostList from "../../components/PostList.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const categories = [...new Set(posts.map((post) => post.data.category))];
+---
+
+<Layout title="The notebook — Arief Gusti">
+  <section id="top" class="page-header wrap">
+    <span class="eyebrow">WORDS, IDEAS & WORK IN PROGRESS</span>
+    <h1>
+      The open
+      <br />
+      <em>notebook.</em>
+      <span class="heading-star">✳</span>
+    </h1>
+    <p>
+      A space for useful discoveries, unfinished thoughts,
+      <br />
+      and the occasional rabbit hole.
+    </p>
+  </section>
+  <section class="wrap blog-content" aria-label="Articles">
+    <div class="filter-bar" role="group" aria-label="Filter articles by topic">
+      <button class="filter active" data-filter="All" aria-pressed="true">
+        All notes <span>{posts.length}</span>
+      </button>
+      {categories.map((category) => (
+        <button class="filter" data-filter={category} aria-pressed="false">
+          {category}
+        </button>
+      ))}
+    </div>
+    <p class="sample-notice">
+      An open notebook, ready for your voice. All articles below are labeled
+      sample content.
+    </p>
+    <PostList posts={posts} />
+    <p class="filter-count visually-hidden" aria-live="polite"></p>
+  </section>
+</Layout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      buttons.forEach((other) => {
+        other.classList.toggle("active", other === button);
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+      let count = 0;
+      document
+        .querySelectorAll<HTMLElement>("[data-category]")
+        .forEach((row) => {
+          row.hidden =
+            button.dataset.filter !== "All" &&
+            row.dataset.category !== button.dataset.filter;
+          if (!row.hidden) count++;
+        });
+      const announcement = document.querySelector(".filter-count");
+      if (announcement)
+        announcement.textContent = `${count} ${count === 1 ? "article" : "articles"} shown`;
+    }),
+  );
+</script>
